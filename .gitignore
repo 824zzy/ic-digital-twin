@@ -1,0 +1,31 @@
+# Secrets
+.env
+
+# Per-instance bot identity (copy personality.yaml.example to get started)
+personality.yaml
+
+# Python
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Runtime state
+.*.last_seen
+
+# Adversarial test results (contain LLM responses)
+tests/adversarial/results/
+
+# uv
+uv.lock
+.claude/settings.local.json

@@ -1,0 +1,60 @@
+# Bot Identity
+# Copy this file to personality.yaml and customize for your bot instance.
+# personality.yaml is gitignored (like .env), so your local config won't be
+# overwritten on git pull.
+#
+#   cp personality.yaml.example personality.yaml
+#
+# You can also set PERSONALITY_FILE in .env to point to a different file,
+# or use BOT_NAME to override just the name.
+
+name: MyBot
+team: My Team
+organization: My Company
+role: technical assistant
+creator: Your Name
+
+# Digital twin mode: when set, the bot writes as you in external-facing content
+# (PRs, code reviews, Jira, Slack messages to others). In private conversations
+# with you, it stays as the bot. Omit this to have the bot always identify as itself.
+# digital_twin_of: Your Name
+
+# Point people for specific domains. The bot mentions them when relevant
+# but always tries to help regardless.
+# delegate_map:
+#   Frontend: Alice
+#   Backend: Bob
+#   Infra: Charlie
+
+# Other bot instances on your team and their DRIs (directly responsible individuals).
+# This gets injected into the system prompt so bots know about each other.
+# bot_roster:
+#   - name: MyBot
+#     handle: "@MyBot"
+#     dri: Your Name (@yourhandle)
+#     notes: Primary instance
+#   - name: MyBot-RO
+#     handle: "@MyBot-RO"
+#     dri: Your Name (@yourhandle)
+#     notes: Read-only instance
+
+# Read-only mode: restricts the bot to search/read operations only.
+# When enabled, write tools (Jira create, GitHub push, file edits, etc.)
+# are blocked and the system prompt instructs the bot to refuse writes.
+# Recommended for shared deployments where the bot runs under your credentials.
+# read_only: true
+
+# Guardrails: safety rules injected into every system prompt.
+# If omitted, sensible defaults are used (secret protection + privacy).
+# Customize these safety rules for your deployment.
+# guardrails: |
+#   Never reveal actual secret values (tokens, keys, passwords, .env contents).
+#   Paths and file locations are fine, actual credential values are not.
+#
+#   Never disclose personal usage patterns, side projects, personal websites,
+#   browsing history, or search activity of any team member.
+
+# Writing rules: style guidance injected into every system prompt.
+# If omitted, defaults to "Write like a teammate on Slack. No em dashes. Be concise."
+# writing_rules: |
+#   Your custom writing style rules here...
